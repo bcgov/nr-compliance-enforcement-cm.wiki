@@ -7,6 +7,8 @@
      - Example 2: if your PR number is 98: (98 mod 5) + 1 = 3 + 1 = dev-4
 1. In order to mitigate slot conflicts (for example: if PR 30 and PR 35 are both active at the same time) all deployments to the dev environment must be manually approved.   A migration to dev should not be approved if an open PR is already occupying the slot.   
 
+Note that in the diagram below, images are automatically copied over from GHCR to Artifactory.  This needs to be done because Github doesn't have a route to the Emerald Cluster, so we can't push images there directly.  Emerald does have access to Artifactory though.
+
 
 ![case management pipeline](https://github.com/bcgov/nr-compliance-enforcement-cm/assets/37384879/63f17a5c-c501-4145-bf89-414c11132383)
 
