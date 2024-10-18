@@ -7,6 +7,8 @@
      - Example 2: if your PR number is 98: (98 mod 5) + 1 = 3 + 1 = dev-4
 1. In order to mitigate slot conflicts (for example: if PR 30 and PR 35 are both active at the same time) all deployments to the dev environment must be manually approved.   A migration to dev should not be approved if an open PR is already occupying the slot.   
 
+The above is configured via the Gitops repo https://github.com/bcgov/nr-compliance-enforcement-cm/blob/3a6bb8be82b33efc5ad6795208e0881c66a36047/.github/workflows/pr-open.yml#L60.  This in turn invokes one of the Argo projects here: https://[gitops-shared.apps.emerald.devops.gov.bc.ca](https://gitops-shared.apps.emerald.devops.gov.bc.ca/)
+
 Note that in the diagram below, images are automatically copied over from GHCR to Artifactory.  This needs to be done because Github doesn't have a route to the Emerald Cluster, so we can't push images there directly.  Emerald does have access to Artifactory though.
 
 
