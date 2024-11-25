@@ -1,6 +1,6 @@
 # Creating a release branch
 
-At the time of writing this page parallel release development is not support.   All release branches are created directly off main.
+At the time of writing this page parallel release development is not supported.   All branches are created directly off main.
 
 1) Checkout the main branch in Visual Studio Code
 
