@@ -34,6 +34,8 @@ Note: Ensure that the 'Insert BOM' option is checked to provide proper encoding
 
 ## Manual Adjustments to Export
 
+### COS
+
 * Convert the results to an XLSX File.
 * Password Protect the XLSX File (See Alec or Miwa for the scheme).
 * Format the date column (Column G 'Outcome date) to be of type Date in the format YYYY-MM-DD
@@ -45,6 +47,10 @@ Note: Ensure that the 'Insert BOM' option is checked to provide proper encoding
 ![image](https://github.com/user-attachments/assets/8953d3c5-484f-4834-8e28-9e489958e1d3)
 
 * Save the file as <Month> <Year> Case data.xlsx
+
+### CEEB
+
+See https://github.com/bcgov/nr-compliance-enforcement/wiki/Data-Exports
 
 ## Delivery of Export
 
