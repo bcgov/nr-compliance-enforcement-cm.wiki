@@ -118,6 +118,21 @@ Or force your new service's `enabled` flag to `true` using Argo's value override
         value: true
 ```
 Argo should now see the templates for your new service and roll it out.
+## Adding New Secrets
+
+> Currently without mounted vault secrets, our flow for secrets is obtuse. We will migrate to vault-managed secrets soon
+
+> New secret changes effect all environments at once, including prod UNLESS you add conditional if's around the new changes. Refer to the example in the adding infra section
+
+Modify https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/templates/secret.yaml with your new secret value. If the value is supposed to be something like a unique password credential, set a placeholder string. This will be overridden in Argo.
+
+Don't forget to verify the secret changes with `helm template` !
+
+Before merging in your secret changes to main, prepare the override by opening the argo application, eg: https://gitops-shared.apps.emerald.devops.gov.bc.ca/applications/openshift-bcgov-gitops-shared/dc0a4a-compenf-dev-0?resource=, navigate to the `Manifest` tab in the drawer. You will see existing overrides for database passwords. Add your's in a similar fashion.
+
+> Currently, every environment needs to manually have its manifest editted to contain the new value overrides
+
+Finally, merge in your secret changes. If everything goes smoothly you can gradually roll out the secret by adjusting the `if` conditional guards
 
 ## OpenShift
 
