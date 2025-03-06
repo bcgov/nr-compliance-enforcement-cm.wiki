@@ -71,6 +71,7 @@ You can use `oc edit` to directly modify the CRD and save it. We currently do no
 No guardrails implications:
 - If faulty templates are pushed to the tenant repo, `ALL` environments immediately detect them, and will enter a degraded status and stop updating until the templates are fixed
 - New infrastructure will immediately try to roll to `ALL` environments unless proper templating control flows are used. See https://helm.sh/docs/chart_template_guide/control_structures/
+- Argo reads from `main` as its ref, so all infra changes need to merge to main to have any effect, including PR-based environments
 
 Until we have guardrails, here's the proposed flow:
 - In a dev environment for your Case Management PR, eg: https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/values/dev/values-dev-0.yaml add a new stanza for your proposed workload, eg:
@@ -101,6 +102,15 @@ newService:
 - Helm will produce errors you need to fix, otherwise the resulting yaml will be produced to your terminal indicating your templates are valid
 > Note that helm template contains many flags you can use to experiment with the output of your templates, like the release name
 
+Experimenting with deploying the new service can be done in 2 ways:
+
+<details open>
+  <summary>GitOps Tenant Repo</summary>
+- Change the `enabled` key's value to `true` in your dev's values file https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/values/dev/values-dev-0.yaml by committing the change and merging to main
+</details>
+
+<details open>
+  <summary>Argo Override Method</summary>
 Finally, force your new service's `enabled` flag to `true` using Argo's value override feature. 
 ![image](https://github.com/user-attachments/assets/a53ce50c-2e54-4fe2-85fb-496913903af9)
 - Click the left-most item, this represents the overall Argo Application configuration managing the dev environment
@@ -111,7 +121,7 @@ Finally, force your new service's `enabled` flag to `true` using Argo's value ov
         value: true
 ```
 Argo should now see the templates for your new service and roll it out.
-
+</details>
 ## OpenShift
 
 URLS: 
