@@ -36,7 +36,8 @@ Argo is the gitops component of our pipeline.  Once a pull request is approved i
     
 I had to login using my github account to setup argo.  All that is required on this end is to create an application.  Here's my yaml for that:
 
-`apiVersion: argoproj.io/v1alpha1
+```
+apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: dc0a4a-compenf-dev
@@ -50,7 +51,15 @@ spec:
     repoURL: 'git@github.com:bcgov-c/tenant-gitops-dc0a4a'
     targetRevision: update-helm-chart-18
   sources: []
-  project: dc0a4a`
+  project: dc0a4a
+```
+
+## Adding new users to Argo
+BCGov's ArgoCD UI references a CRD for its permission set, in order to add new users the CRD must be editted to contain their github / gov email.
+
+Example for viewing the resource contents: `oc get gitopsteam/gitopsteam-compliance-enforcement-cm -n dc0a4a-tools -oyaml`
+
+You can use `oc edit` to directly modify the CRD and save it. We currently do not version control this CRD but plan to in the future.
 
 ## OpenShift
 
