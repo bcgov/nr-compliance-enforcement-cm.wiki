@@ -15,10 +15,12 @@ Artifactory is where are application images are stored.  We need to store the im
 * General Documentation: https://docs.developer.gov.bc.ca/push-pull-artifacts-artifactory/
 * Images are pushed to GHCR.io via github actions, but we pull from artifactory.  This is possible because artifactory is configured as a caching mechanism for GHCR.  Before these appear in artifactory, you need to do an initial pull:
 
-`        docker pull --platform linux/amd64 artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest`
-        `docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/backend:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)`
-        `docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/database:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)`
-        `docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/migrations:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)`
+```
+        docker pull --platform linux/amd64 artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest
+        docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/backend:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)
+        docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/database:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)
+        docker pull --platform linux/amd64 [artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/migrations:latest](http://artifacts.developer.gov.bc.ca/github-docker-remote/bcgov/nr-compliance-enforcement-cm/frontend:latest)
+```
 
 ## Gitops Repo
 
@@ -54,12 +56,54 @@ spec:
   project: dc0a4a
 ```
 
-## Adding new users to Argo
+## Adding New Argo Users
 BCGov's ArgoCD UI references a CRD for its permission set, in order to add new users the CRD must be editted to contain their github / gov email.
 
 Example for viewing the resource contents: `oc get gitopsteam/gitopsteam-compliance-enforcement-cm -n dc0a4a-tools -oyaml`
 
 You can use `oc edit` to directly modify the CRD and save it. We currently do not version control this CRD but plan to in the future.
+
+## Deploying New Infrastructure
+> Currently we do not have a guardrails-protected way to stage infrastructure changes, although we will add this in the future
+
+No guardrails implications:
+- If faulty templates are pushed to the tenant repo, `ALL` environments immediately detect them, and will enter a degraded status and stop updating until the templates are fixed
+- New infrastructure will immediately try to roll to `ALL` environments unless proper templating control flows are used. See https://helm.sh/docs/chart_template_guide/control_structures/
+
+Until we have guardrails, here's the proposed flow:
+- In a dev environment for your Case Management PR, eg: https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/values/dev/values-dev-0.yaml add a new stanza for your proposed workload, eg:
+```
+newService:
+  enabled: false
+  deploymentStrategy: Recreate
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 1
+    targetCPUUtilizationPercentage: 80
+  #-- the service for the component. for inter namespace communication, use the service name as the hostname.
+  service:
+    type: ClusterIP
+```
+- Then add a new folder in the templates directory, similar (sibling to) to the `backend` service. eg: https://github.com/bcgov-c/tenant-gitops-dc0a4a/tree/main/charts/apps/templates/backend
+
+> It is critical you update the first line of each template yaml file to refer to your new service's enabled flag, otherwise your workload will rollout across all environments, including prod
+
+ For example: change `{{- if and .Values.global.enabled .Values.backend.enabled }}` to `{{- if and .Values.global.enabled .Values.newService.enabled }}`
+
+> Ensure that these are updated FOR EACH template file in your new template folder
+
+Finally, force your new service's `enabled` flag to `true` using Argo's value override feature. 
+![image](https://github.com/user-attachments/assets/a53ce50c-2e54-4fe2-85fb-496913903af9)
+Click the left-most item, this represents the overall Argo Application configuration managing the dev environment
+![image](https://github.com/user-attachments/assets/66c59a3d-de93-489e-a8c0-3469aef6634f)
+
+- Under `parameters` add the following stanza:
+```
+      - name: newService.enabled
+        value: true
+```
+Argo should now see the templates for your new service and roll it out.
 
 ## OpenShift
 
