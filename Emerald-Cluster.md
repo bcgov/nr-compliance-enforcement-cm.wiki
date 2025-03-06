@@ -92,6 +92,12 @@ newService:
  For example: change `{{- if and .Values.global.enabled .Values.backend.enabled }}` to `{{- if and .Values.global.enabled .Values.newService.enabled }}`
 
 > Ensure that these are updated FOR EACH template file in your new template folder
+- Before you commit your changes you should verify the templates are valid when populated by a values file, eg:
+```
+~/projects/tenant-gitops-dc0a4a/charts/apps$ helm template . --values values/.outputs/values-static.yaml 
+```
+- Helm will produce erros you need to fix, otherwise the resulting yaml will be produced to your terminal indicating your templates are valid
+> Note that `helm template1 contains many flags you can use to experiment with the output of your templates, like the release name
 
 Finally, force your new service's `enabled` flag to `true` using Argo's value override feature. 
 ![image](https://github.com/user-attachments/assets/a53ce50c-2e54-4fe2-85fb-496913903af9)
