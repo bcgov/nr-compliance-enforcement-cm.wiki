@@ -64,6 +64,7 @@ Example for viewing the resource contents: `oc get gitopsteam/gitopsteam-complia
 You can use `oc edit` to directly modify the CRD and save it. We currently do not version control this CRD but plan to in the future.
 
 ## Deploying New Infrastructure
+> This assumes you've already added the prerequisite GitHub action job changes to build and push tagged images to GHCR in your app repo
 > Currently we do not have a guardrails-protected way to stage infrastructure changes, although we will add this in the future
 
 No guardrails implications:
