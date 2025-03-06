@@ -104,8 +104,8 @@ newService:
 
 Experimenting with deploying the new service can be done in 2 ways:
 
-### GitOps Tenant Repo
-- Change the `enabled` key's value to `true` in your dev's values file https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/values/dev/values-dev-0.yaml by committing the change and merging to main in the gitops repo
+### GitOps Tenant Repo Method
+- Change the `enabled` key's (of your newService, not the global one) value to `true` in your dev's values file https://github.com/bcgov-c/tenant-gitops-dc0a4a/blob/main/charts/apps/values/dev/values-dev-0.yaml by committing the change and merging to main in the gitops repo
 
 ### Argo Override Method
 Or force your new service's `enabled` flag to `true` using Argo's value override feature. 
