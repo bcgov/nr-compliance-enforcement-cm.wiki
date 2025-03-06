@@ -95,9 +95,8 @@ newService:
 
 Finally, force your new service's `enabled` flag to `true` using Argo's value override feature. 
 ![image](https://github.com/user-attachments/assets/a53ce50c-2e54-4fe2-85fb-496913903af9)
-Click the left-most item, this represents the overall Argo Application configuration managing the dev environment
-![image](https://github.com/user-attachments/assets/66c59a3d-de93-489e-a8c0-3469aef6634f)
-
+- Click the left-most item, this represents the overall Argo Application configuration managing the dev environment
+- Click the `Manifest` tab in the drawer that opens
 - Under `parameters` add the following stanza:
 ```
       - name: newService.enabled
