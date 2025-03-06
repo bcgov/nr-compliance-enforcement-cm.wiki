@@ -97,8 +97,8 @@ newService:
 ```
 ~/projects/tenant-gitops-dc0a4a/charts/apps$ helm template . --values values/.outputs/values-static.yaml 
 ```
-- Helm will produce erros you need to fix, otherwise the resulting yaml will be produced to your terminal indicating your templates are valid
-> Note that `helm template1 contains many flags you can use to experiment with the output of your templates, like the release name
+- Helm will produce errors you need to fix, otherwise the resulting yaml will be produced to your terminal indicating your templates are valid
+> Note that helm template contains many flags you can use to experiment with the output of your templates, like the release name
 
 Finally, force your new service's `enabled` flag to `true` using Argo's value override feature. 
 ![image](https://github.com/user-attachments/assets/a53ce50c-2e54-4fe2-85fb-496913903af9)
