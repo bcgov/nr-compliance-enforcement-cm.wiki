@@ -26,6 +26,7 @@ nest start --entryFile=./src/cli.js -- import -j parks
 ### Running on Dev
 
 There is a flag that determines if the import job runs for the dev environments, which is set to false by default. To run the job for your environment, set the global -> importEnabled flag to true in the values file for the desired environment. Once this change is merged to main, the job will run immediately and on a two hour schedule subsequently. Make sure to revert this change after:
+
 ![image](https://github.com/user-attachments/assets/9623a974-c752-47e0-89dd-93384b32ef0f)
 
 
