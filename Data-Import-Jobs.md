@@ -3,12 +3,15 @@
 Data import jobs are defined as CLI commands in the NestJS backend.
 
 A separate entrypoint to the Nest app is defined in cli.ts, and can be run by specifying it in the start command.
+
 `nest start --entryFile=./src/cli.js`
 
 Specific commands and arguments can then be specified:
+
 `nest start --entryFile=./src/cli.js -- import -j parks`
 
-Commands are defined in `app.commands.ts` using the nest-commander library. Docs are available here: https://docs.nestjs.com/recipes/nest-commander
+Commands are defined in `app.commands.ts` using the nest-commander library. 
+Docs are available here: https://docs.nestjs.com/recipes/nest-commander
 
 ## Job Scheduling
 
