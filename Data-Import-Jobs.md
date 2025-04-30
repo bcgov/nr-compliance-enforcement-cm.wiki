@@ -23,9 +23,11 @@ Jobs are scheduled and executed using OpenShift's native CronJob definitions, de
 ### Running Locally
 
 Ensure the BC_PARKS_API_URL and BC_PARKS_API_KEY environment variables are set, then run the command below while the database is running and accessible:
+
 `nest start --entryFile=./src/cli.js -- import -j parks`
 
 A script for this is also defined in `package.json`, so you can run:
+
 `npm run import:parks`
 
 ### Running on Dev
