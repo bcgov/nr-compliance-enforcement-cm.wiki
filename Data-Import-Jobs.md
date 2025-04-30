@@ -13,6 +13,7 @@ Commands are defined in app.commands.ts using the nest-commander library.
 ## Job Scheduling
 
 Jobs are scheduled and executed using OpenShift's native CronJob definitions, defined in import-jobs.yaml in the backend templates:
+
 ![image](https://github.com/user-attachments/assets/55e18f70-b31b-49b0-a9ed-b1a68e785984)
 
 ## Parks Import
