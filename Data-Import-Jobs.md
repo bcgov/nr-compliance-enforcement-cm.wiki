@@ -32,7 +32,11 @@ A script for this is also defined in `package.json`, so you can run:
 
 ### Running on Dev
 
-There is a flag that determines if the import job runs for the dev environments, which is set to false by default. To run the job for your environment, set the global -> `importEnabled` flag to true in the values file for the desired environment. Once this change is merged to main, the job will run immediately and on a two hour schedule subsequently. Make sure to revert this change after:
+There is a flag that determines if the import job runs for the dev environments, which is set to false by default. To run the job for your environment, set the global -> `importEnabled` flag to true in the values file for the desired environment. Once this change is merged to main, the job is on a two hour schedule, so you will need to wait or manually create the job:
+
+![image](https://github.com/user-attachments/assets/4ac5283b-2625-418a-a025-337613739a7c)
+
+Make sure to revert this change after:
 
 ![image](https://github.com/user-attachments/assets/9623a974-c752-47e0-89dd-93384b32ef0f)
 
