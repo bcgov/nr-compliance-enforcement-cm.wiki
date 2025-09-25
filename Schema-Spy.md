@@ -1,1 +1,1 @@
-https://bcgov.github.io/nr-compliance-enforcement-cm/schemaspy/
+Content moved to: https://github.com/bcgov/nr-compliance-enforcement/wiki/Schemaspy
