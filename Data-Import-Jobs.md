@@ -1,1 +1,1 @@
-Moved to https://github.com/bcgov/nr-compliance-enforcement/wiki/Data-Import-Job
+Content moved to https://github.com/bcgov/nr-compliance-enforcement/wiki/Data-Import-Job
