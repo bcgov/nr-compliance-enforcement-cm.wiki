@@ -1,1 +1,1 @@
-Content Moved to https://github.com/bcgov/nr-compliance-enforcement/wiki/Openshift
+Content moved to https://github.com/bcgov/nr-compliance-enforcement/wiki/Openshift
