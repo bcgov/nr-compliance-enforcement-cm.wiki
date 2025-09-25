@@ -1,1 +1,1 @@
-Welcome to the nr-compliance-enforcement-cm wiki!
+This repository has been deprecated.  Please see https://github.com/bcgov/nr-compliance-enforcement/wiki
